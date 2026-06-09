@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DVD Rental · AI Operating System</title>
+
+  <!-- Plotly untuk charts -->
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Our CSS -->
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/themes.css">
+  <link rel="stylesheet" href="/static/css/chatbot.css">
+</head>
+<body data-theme="default">
+
+  <!-- ═══════════════════════════════════════════════════
+       SIDEBAR NAVIGATION
+       ═══════════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">🎬</div>
+      <div>
+        <div class="logo-title">DVD Rental</div>
+        <div class="logo-sub">AI Operating System</div>
+      </div>
+    </div>
+
+    <div class="db-status" id="db-status">
+      <span class="status-dot"></span>
+      <span class="status-text">Connecting...</span>
+    </div>
+
+    <div class="nav-label">Navigation</div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="snapshot">
+        <span class="nav-icon">📊</span>
+        <span>Business Snapshot</span>
+      </button>
+      <button class="nav-item" data-page="customers">
+        <span class="nav-icon">👥</span>
+        <span>Customers & Segments</span>
+      </button>
+      <button class="nav-item" data-page="opportunities">
+        <span class="nav-icon">💡</span>
+        <span>Growth Opportunities</span>
+      </button>
+      <button class="nav-item" data-page="predictions">
+        <span class="nav-icon">🔮</span>
+        <span>Predictions & Risk</span>
+      </button>
+      <button class="nav-item" data-page="forecasting">
+        <span class="nav-icon">🔭</span>
+        <span>AI Forecasting</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-stats" id="sidebar-stats">
+      <div>👥 <span id="stat-customers">…</span> customers</div>
+      <div>🎬 <span id="stat-films">…</span> films</div>
+      <div>🎟️ <span id="stat-rentals">…</span> rentals</div>
+    </div>
+
+    <button id="reset-state-btn" class="reset-btn" title="Reset semua customisasi ke default">
+      ↻ Reset Dashboard
+    </button>
+
+    <div class="aria-banner">
+      <div class="aria-banner-title">🤖 Aria</div>
+      <div class="aria-banner-sub">AI Assistant aktif. Klik bubble untuk chat.</div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════
+       MAIN CONTENT AREA
+       ═══════════════════════════════════════════════════ -->
+  <main class="main" id="main">
+    <!-- Proactive banner area -->
+    <div id="proactive-banners"></div>
+
+    <!-- Page content akan di-inject di sini -->
+    <div id="page-content"></div>
+
+    <!-- Loading overlay -->
+    <div class="loader" id="loader" style="display:none">
+      <div class="loader-spinner"></div>
+      <div class="loader-text">Loading...</div>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════
+       FLOATING AI CHATBOT BUBBLE
+       (draggable, posisi disimpan di backend)
+       ═══════════════════════════════════════════════════ -->
+  <div class="chatbot-bubble" id="chatbot-bubble" title="Klik untuk chat dengan Aria · Drag untuk pindah">
+    <div class="chatbot-bubble-icon">🤖</div>
+    <div class="chatbot-bubble-pulse"></div>
+    <div class="chatbot-bubble-badge" id="chatbot-badge" style="display:none">1</div>
+  </div>
+
+  <!-- Floating Chatbot Panel -->
+  <div class="chatbot-panel" id="chatbot-panel">
+    <div class="chatbot-header">
+      <div class="chatbot-header-info">
+        <div class="chatbot-avatar">🤖</div>
+        <div>
+          <div class="chatbot-name">Aria</div>
+          <div class="chatbot-status">
+            <span class="online-dot"></span> Online · AI Operating System
+          </div>
+        </div>
+      </div>
+      <div class="chatbot-actions">
+        <button class="chatbot-btn-icon" id="chatbot-voice-toggle" title="Toggle voice reply">🔊</button>
+        <button class="chatbot-btn-icon" id="chatbot-clear" title="Clear chat">🔄</button>
+        <button class="chatbot-btn-icon" id="chatbot-close" title="Tutup">✕</button>
+      </div>
+    </div>
+
+    <div class="chatbot-quick-actions" id="chatbot-quick-actions">
+      <button class="quick-btn" data-msg="Beri ringkasan kondisi bisnis saat ini">📊 Analisis</button>
+      <button class="quick-btn" data-msg="Ganti tema ke dark mode">🌙 Dark</button>
+      <button class="quick-btn" data-msg="Ganti tema ke blue elegant">🔵 Blue</button>
+      <button class="quick-btn" data-msg="Buka halaman forecasting">🔭 Forecast</button>
+      <button class="quick-btn" data-msg="Ubah layout jadi mode executive">👔 Executive</button>
+    </div>
+
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="msg msg-assistant">
+        <div class="msg-avatar">🤖</div>
+        <div class="msg-content">
+          <div class="msg-name">Aria</div>
+          <div class="msg-bubble">
+            Halo! Aku Aria, AI assistant dashboard ini.<br><br>
+            Aku bisa <b>menganalisis data</b>, <b>mengubah tampilan</b>, dan <b>membantu navigasi</b>.
+            Coba tanya: <i>"Berapa revenue bulan ini?"</i> atau <i>"Pindahkan KPI ke bawah"</i>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chatbot-input-area">
+      <button class="chatbot-mic" id="chatbot-mic" title="Klik untuk bicara">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+          <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+        </svg>
+      </button>
+      <input
+        type="text"
+        id="chatbot-input"
+        placeholder="Tanya Aria atau ketik perintah..."
+        autocomplete="off"
+      >
+      <button class="chatbot-send" id="chatbot-send" title="Kirim">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="chatbot-typing" id="chatbot-typing" style="display:none">
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+      <span class="typing-text">Aria sedang berpikir...</span>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ═══════════════════════════════════════════════════
+       SCRIPTS — modular, di-load berurutan
+       ═══════════════════════════════════════════════════ -->
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/state.js"></script>
+  <script src="/static/js/theme.js"></script>
+  <script src="/static/js/chatbot.js"></script>
+  <script src="/static/js/draggable.js"></script>
+  <script src="/static/js/idle.js"></script>
+  <script src="/static/js/voice.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/chart_types.js"></script>
+  <script src="/static/js/widget_dnd.js"></script>
+  <script src="/static/js/page_snapshot.js"></script>
+  <script src="/static/js/page_customers.js"></script>
+  <script src="/static/js/page_opportunities.js"></script>
+  <script src="/static/js/page_predictions.js"></script>
+  <script src="/static/js/page_forecasting.js"></script>
+  <script src="/static/js/router.js"></script>
+  <script src="/static/js/app.js"></script>
+
+</body>
+</html>

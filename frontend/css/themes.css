@@ -1,0 +1,96 @@
+/* ═══════════════════════════════════════════════════════
+   THEMES.CSS — Theme variables (AI controlled via data-theme)
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── DEFAULT (Blue light) ─── */
+:root,
+[data-theme="default"] {
+  --bg-app: #f9fafb;
+  --bg-secondary: #f3f4f6;
+  --bg-hover: #f9fafb;
+  --card-bg: #ffffff;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --border-light: #f3f4f6;
+  --accent: #2563eb;
+  --accent-2: #1e40af;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --sidebar-bg: #111827;
+  --sidebar-bg-secondary: #1f2937;
+  --sidebar-text: #d1d5db;
+  --sidebar-text-strong: #f9fafb;
+  --sidebar-text-muted: #9ca3af;
+  --sidebar-border: #1f2937;
+  --sidebar-hover: #1f2937;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* ─── BLUE ELEGANT ─── */
+[data-theme="blue"] {
+  --accent: #1e40af;
+  --accent-2: #3b82f6;
+  --bg-app: #f8fafc;
+  --card-bg: #ffffff;
+  --sidebar-bg: #0f172a;
+  --sidebar-bg-secondary: #1e293b;
+}
+
+/* ─── DARK MODE ─── */
+[data-theme="dark"] {
+  --bg-app: #0f0f0f;
+  --bg-secondary: #1e1e2e;
+  --bg-hover: #2a2a3a;
+  --card-bg: #1e1e2e;
+  --text-main: #cdd6f4;
+  --text-muted: #9399b2;
+  --border: #313244;
+  --border-light: #232330;
+  --accent: #89b4fa;
+  --accent-2: #b4befe;
+  --success: #a6e3a1;
+  --warning: #f9e2af;
+  --danger: #f38ba8;
+  --sidebar-bg: #181825;
+  --sidebar-bg-secondary: #11111b;
+  --sidebar-text: #cdd6f4;
+  --sidebar-text-strong: #ffffff;
+  --sidebar-text-muted: #7f849c;
+  --sidebar-border: #313244;
+  --sidebar-hover: #313244;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* ─── GREEN NATURE ─── */
+[data-theme="green"] {
+  --accent: #16a34a;
+  --accent-2: #22c55e;
+  --bg-app: #f0fdf4;
+  --card-bg: #ffffff;
+  --sidebar-bg: #052e16;
+  --sidebar-bg-secondary: #14532d;
+}
+
+/* ─── PURPLE PRO ─── */
+[data-theme="purple"] {
+  --accent: #7c3aed;
+  --accent-2: #8b5cf6;
+  --bg-app: #faf5ff;
+  --card-bg: #ffffff;
+  --sidebar-bg: #1e1b4b;
+  --sidebar-bg-secondary: #312e81;
+}
+
+/* ─── RED CORPORATE ─── */
+[data-theme="red"] {
+  --accent: #dc2626;
+  --accent-2: #ef4444;
+  --bg-app: #fff5f5;
+  --card-bg: #ffffff;
+  --sidebar-bg: #1c0a0a;
+  --sidebar-bg-secondary: #450a0a;
+}
