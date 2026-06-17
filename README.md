@@ -1,5 +1,23 @@
 # DVD Rental AI Operating System
 
+## Business Problem
+
+This project analyzes a DVD rental business dataset containing:
+
+- 16,048 rental transactions
+- 599 customers
+- 1,000 movies
+
+The objective is to identify:
+
+- High-value customers
+- Customer segments
+- Revenue trends
+- Late return risks
+- Product bundling opportunities
+
+The dashboard helps business users make data-driven decisions through interactive analytics and AI-assisted insights.
+
 Full-stack dashboard dengan **FastAPI backend + Vanilla JS/HTML frontend**.
 
 ## Arsitektur
